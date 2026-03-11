@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portal de Verificación | Municipalidad de Cerro Navia</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+        /* ============================================================
+           ZONA DE ADMINISTRACIÓN (MODIFICABLE)
+           Formato: "CÓDIGO": "AÑO-MES-DÍA"
+           ============================================================ */
+        const DB_VALID_CODES = {
+            "01847218001": "-----",
+            "74819719003": "-----",
+            "74819719005": "-----",
+            "74819719006": "-----",
+            "74819719007": "-----",
+            "74819719008": "-----",
+            "74819719009": "-----",
+            "74819719011": "-----",
+            "74819719012": "-----",
+            "74819719013": "-----",
+            "74819719014": "-----",
+            "74819719015": "-----",
+            "74819719016": "-----",
+            "74819719017": "-----",
+            "74819719018": "-----",
+            "74819719019": "-----",
+            "74819719020": "-----",
+            "74819719021": "-----",
+            "74819719022": "-----",
+            "74819719023": "-----",
+            "74819719024": "-----",
+            "74819719025": "-----",
+            "74819719026": "-----",
+            "74819719027": "-----",
+            "74819719028": "-----",
+            "74819719029": "-----",
+            "74819719030": "31-03-2027 PATENTE HPDZ40-5",
+            "74819719031": "31-03-2027 PATENTE MZ2711-9",
+            "74819719032": "31-03-2027 PATENTE CTYF78-1",
+            "74819719033": "31-03-2027 PATENTE CBXX90-0",
+            "74819719034": "31-03-2027 PATENTE SBPS46-3",
+            "74819719035": "30-09-2026 PATENTE NN7934-9",
+            "74819719036": "31-03-2027 PATENTE GYJC31-6",
+            "74819719037": "31-03-2027 PATENTE HTYP20-9",
+            "74819719038": "31-03-2027 PATENTE DBHV67-1",
+            "74819719039": "31-03-2027 PATENTE BKSX36-2",
+            "74819719040": "31-03-2027 PATENTE SV9650-3",
+            "74819719041": "31-03-2027 PATENTE CWPR37-7",
+            "74819719042": "31-03-2027 PATENTE GFWP57-3",
+            "74819719043": "31-03-2027 PATENTE PXSW69-4",
+            "74819719044": "31-03-2027 PATENTE CSGL84-7",
+            "74819719045": "31-03-2027 PATENTE CWRD82-K",
+            "74819719046": "31-03-2027 PATENTE FBKG55-2",
+            "74819719047": "31-03-2027 PATENTE GXHD40-1",
+            "74819719048": "31-03-2027 PATENTE CRDV58-7",
+            "74819719049": "31-03-2027 PATENTE DBGP12-7",
+            "74819719050": "31-03-2027 PATENTE GBSY35-3",
+            "74819719051": "31-03-2027 PATENTE CTCK57-1",
+            "74819719052": "31-03-2027 PATENTE YE3439-0",
+            "74819719053": "31-03-2027 PATENTE XN7251-1",
+            "74819719054": "31-03-2027 PATENTE JBCJ54-5",
+            "74819719055": "31-03-2027 PATENTE WS1683-2",
+            "74819719056": "30-09-2026 PATENTE KCSX52-2",
+            "74819719057": "31-03-2027 PATENTE CXPT44-7",
+            "74819719058": "31-03-2026 PATENTE GDWB43-5",
+            "74819719059": "31-03-2027 PATENTE GYLL44-3",
+            "74819719060": "31-03-2027 PATENTE KVZW59-K",
+            "74819719061": "31-03-2027 PATENTE PBFP52-K",
+            "74819719062": "31-03-2027 PATENTE RSX073-5",
+            "74819719063": "31-03-2027 PATENTE NY2456-0",
+            "74819719064": "30-09-2026 PATENTE DS4105-4",
+            "74819719065": "31-03-2027 PATENTE RPZZ66-7",
+            "74819719066": "31-03-2027 PATENTE SGGS87-6",
+            "74819719067": "31-03-2027 PATENTE RRJG31-7",
+            "74819719068": "31-03-2027 PATENTE YP3590-1",
+            "74819719069": "31-03-2027 PATENTE BTPR72-2",
+            "74819719070": "31-03-2027 PATENTE SCRB86-5",
+            "74819719071": "31-03-2027 PATENTE FCHX66-4",
+            "74819719072": "31-03-2027 PATENTE GLFL23-8",
+            "74819719073": "31-03-2027 PATENTE DPLT47-2",
+            "74819719074": "31-03-2027 PATENTE RGHH48-6",
+            "74819719075": "31-03-2027 PATENTE LCLT11-2",
+            "74819719076": "31-03-2026 PATENTE KJTD37-1",
+            "74819719077": "30-09-2026 PATENTE JE3301-5",
+            "74819719078": "31-03-2026 PATENTE WS2958-6",
+            "74819719079": "31-03-2027 PATENTE RK1991-5",
+            "74819719080": "31-03-2027 PATENTE KTKY28-2",
+            "74819719081": "31-03-2027 PATENTE PZLP94-9",
+            "74819719082": "31-03-2027 PATENTE STDC51-3",
+            "74819719083": "31-03-2027 PATENTE VH7314-0",
+            "74819719084": "31-03-2027 PATENTE VC7417-9",
+            "74819719085": "31-03-2027 PATENTE KRVJ35-3",
+            "74819719086": "31-03-2027 PATENTE JRSX19-7",
+            "74819719087": "30-09-2026 PATENTE BYPV55-K",
+            "74819719088": "31-03-2027 PATENTE RHTV45-9",
+            "74819719089": "31-03-2027 PATENTE JYKD76-5",
+            "74819719090": "31-03-2027 PATENTE JGVF69-9",
+            "74819719091": "31-03-2027 PATENTE XR5322-7",
+            "74819719092": "31-03-2027 PATENTE JGK052-5",
+            "74819719093": "31-03-2027 PATENTE FRRX17-4",
+            "74819719094": "31-03-2027 PATENTE KBWW61-7",
+            "74819719095": "31-03-2027 PATENTE SFFC51-9",
+            "74819719096": "31-03-2027 PATENTE LGKV52-4",
+            "74819719097": "31-03-2027 PATENTE XG9464-1",
+            "74819719098": "31-03-2027 PATENTE JGDK53-7",
+            "74819719099": "31-03-2027 PATENTE NX4173-9",
+            "74819719100": "31-03-2027 PATENTE CTHB85-4",
+            "74819719101": "31-03-2027 PATENTE TP4957-3",
+            "74819719102": "31-03-2027 PATENTE HRKV55-4",
+            "74819719103": "30-09-2026 PATENTE LH8226-9",
+            "74819719104": "31-03-2027 PATENTE GTCV48-4",
+            "74819719105": "31-03-2027 PATENTE GHDD80-K",
+            "74819719106": "31-03-2027 PATENTE TV4661-5",
+            "74819719107": "31-03-2027 PATENTE KYCH33-1",
+            "74819719108": "31-03-2027 PATENTE WD1375-4",
+            "74819719109": "31-03-2027 PATENTE DFPF83-8",
+            "74819719110": "31-03-2027 PATENTE UA0985-8",
+            "74819719111": "31-03-2027 PATENTE PDZV68-4",
+            "74819719112": "31-03-2027 PATENTE FTGX99-4",
+            "74819719113": "30-09-2026 PATENTE DPYV85-6",
+            "74819719114": "31-03-2027 PATENTE RD4995-9",
+            "74819719115": "31-03-2027 PATENTE FDBC72-4",
+            "74819719116": "31-03-2027 PATENTE FC3172-6",
+            "74819719117": "31-03-2027 PATENTE SU8418-7",
+            "74819719118": "30-09-2026 PATENTE DJFW87-9",
+            "74819719119": "31-03-2027 PATENTE DTKT69-6",
+            "74819719120": "31-03-2027 PATENTE BDCY73-5",
+            "74819719121": "31-03-2027 PATENTE DZPR13-7",
+            "74819719122": "31-03-2027 PATENTE JZYD69-7"
+        };
+
+        /* SEGURIDAD DE DOMINIO */
+        (function() {
+            const auth = "cerronavia.github.io";
+            if (window.location.hostname !== auth && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+                window.location.replace("https://" + auth + window.location.pathname);
+            }
+        })();
+
+        document.oncontextmenu = () => false;
+    </script>
+
+    <style>
+        :root { --bg: #020617; --navia: #0f172a; --accent: #38bdf8; --glass: rgba(15, 23, 42, 0.95); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-user-select: none; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; background: var(--bg); color: #f8fafc;
+            display: flex; align-items: center; justify-content: center; min-height: 100vh;
+        }
+
+        /* LOADER 3D PROFESIONAL */
+        #loader {
+            position: fixed; inset: 0; background: var(--navia); z-index: 1000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            perspective: 1000px; transition: 0.8s;
+        }
+
+        .cube {
+            width: 80px; height: 80px; transform-style: preserve-3d;
+            animation: rotate 4s infinite linear;
+        }
+
+        .cube div {
+            position: absolute; width: 80px; height: 80px;
+            border: 2px solid var(--accent); background: rgba(56, 189, 248, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; font-weight: 900; color: var(--accent);
+        }
+
+        .f { transform: translateZ(40px); } .ba { transform: rotateY(180deg) translateZ(40px); }
+        .r { transform: rotateY(90deg) translateZ(40px); } .l { transform: rotateY(-90deg) translateZ(40px); }
+        .t { transform: rotateX(90deg) translateZ(40px); } .bo { transform: rotateX(-90deg) translateZ(40px); }
+
+        @keyframes rotate { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(360deg) rotateY(720deg); } }
+
+        /* INTERFAZ */
+        .container {
+            background: var(--glass); border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px; border-radius: 12px; width: 100%; max-width: 450px;
+            text-align: center; display: none; box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .header { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { font-size: 18px; letter-spacing: 2px; }
+
+        input {
+            width: 100%; padding: 18px; background: #000; border: 1px solid #334155;
+            color: #fff; font-family: 'JetBrains Mono'; font-size: 18px; text-align: center;
+            border-radius: 8px; margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%; padding: 18px; background: var(--accent); color: #000;
+            font-weight: 900; border: none; border-radius: 8px; cursor: pointer;
+            text-transform: uppercase; transition: 0.3s;
+        }
+
+        #res { margin-top: 25px; padding: 15px; border-radius: 8px; display: none; font-size: 12px; }
+        .v-ok { background: rgba(34, 197, 94, 0.1); color: #4ade80; border: 1px solid #22c55e; }
+        .v-expired { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid #fbbf24; }
+        .v-err { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid #ef4444; }
+
+        #qr { margin-top: 20px; display: flex; justify-content: center; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="cube">
+            <div class="f">CERRO</div><div class="ba">NAVIA</div>
+            <div class="r">2026</div><div class="l">SVP</div>
+            <div class="t">OFICIAL</div><div class="bo">TRANSITO</div>
+        </div>
+        <p style="margin-top: 40px; font-size: 10px; letter-spacing: 4px; color: var(--accent);">CONECTANDO SERVIDOR...</p>
+    </div>
+
+    <main class="container" id="main">
+        <div class="header">
+            <i class="fas fa-shield-halved" style="font-size: 40px; margin-bottom: 15px;"></i>
+            <h1>VALIDADOR OFICIAL</h1>
+            <p style="font-size: 10px; color: var(--accent); font-weight: 700;">I. MUNICIPALIDAD DE CERRO NAVIA</p>
+        </div>
+
+        <input type="text" id="codeIn" placeholder="CÓDIGO DE VERIFICACIÓN">
+        <button onclick="validar()">Analizar Documento</button>
+
+        <div id="res"></div>
+        <div id="qr"></div>
+    </main>
+
+    <script>
+        function validar() {
+            const input = document.getElementById("codeIn").value.trim();
+            const res = document.getElementById("res");
+            const qr = document.getElementById("qr");
+            
+            if(!input) return;
+            res.style.display = "block";
+            res.className = "v-ok";
+            res.innerHTML = "PROCESANDO...";
+            qr.innerHTML = "";
+
+            setTimeout(() => {
+                const expiryData = DB_VALID_CODES[input];
+
+                if (expiryData && expiryData !== "-----") {
+                    // Separar la fecha del resto del texto para validar correctamente
+                    const p = expiryData.split(" ");
+                    const fStr = p[0]; // Extrae "31-03-2027"
+                    
+                    const d = fStr.split("-");
+                    const limite = new Date(d[2], d[1] - 1, d[0]);
+                    const hoy = new Date();
+                    hoy.setHours(0,0,0,0);
+
+                    if (hoy > limite) {
+                        res.className = "v-expired";
+                        res.innerHTML = `⚠️ <b>DOCUMENTO VENCIDO</b><br>Este código expiró el ${fStr}.`;
+                    } else {
+                        res.className = "v-ok";
+                        res.innerHTML = `✅ <b>DOCUMENTO VÁLIDO</b><br>Vigente hasta el ${fStr}.<br>${p.slice(1).join(" ")}`;
+                        new QRCode(qr, { text: window.location.href, width: 120, height: 120, colorDark: "#38bdf8", colorLight: "transparent" });
+                    }
+                } else {
+                    res.className = "v-err";
+                    res.innerHTML = "❌ <b>ERROR DE VALIDACIÓN</b><br>Código no encontrado o sin registro.";
+                }
+            }, 1500);
+        }
+
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById("loader").style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById("loader").style.display = "none";
+                    document.getElementById("main").style.display = "block";
+                }, 800);
+            }, 3500);
+        };
+    </script>
+</body>
+</html>
